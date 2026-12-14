@@ -1,0 +1,16 @@
+{
+  "info": {"name": "Employee Management API - JWT", "_postman_id": "a75c8b1a-4f2e-4b52-ae2a-4f1e3e7a1001", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable": [{"key":"baseUrl","value":"http://localhost:8080"},{"key":"token","value":"PASTE_JWT_TOKEN_HERE"}],
+  "item": [
+    {"name":"Auth","item":[
+      {"name":"Register","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"username\": \"harini\",\n  \"password\": \"Password123\"\n}","options":{"raw":{"language":"json"}}},"url":{"raw":"{{baseUrl}}/api/auth/register","host":["{{baseUrl}}"],"path":["api","auth","register"]}}},
+      {"name":"Login","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"username\": \"harini\",\n  \"password\": \"Password123\"\n}","options":{"raw":{"language":"json"}}},"url":{"raw":"{{baseUrl}}/api/auth/login","host":["{{baseUrl}}"],"path":["api","auth","login"]}}}
+    ]},
+    {"name":"Protected APIs (requires token)","item":[
+      {"name":"Get Employees (USER or ADMIN)","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":{"raw":"{{baseUrl}}/api/employees","host":["{{baseUrl}}"],"path":["api","employees"]}}},
+      {"name":"Create Department (ADMIN)","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"name\": \"Information Technology\"\n}","options":{"raw":{"language":"json"}}},"url":{"raw":"{{baseUrl}}/api/departments","host":["{{baseUrl}}"],"path":["api","departments"]}}},
+      {"name":"Create Employee (ADMIN)","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"name\": \"Arun Kumar\",\n  \"email\": \"arun@example.com\",\n  \"designation\": \"Developer\",\n  \"departmentId\": 1\n}","options":{"raw":{"language":"json"}}},"url":{"raw":"{{baseUrl}}/api/employees","host":["{{baseUrl}}"],"path":["api","employees"]}}},
+      {"name":"Admin Dashboard (ADMIN)","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":{"raw":"{{baseUrl}}/api/admin/dashboard","host":["{{baseUrl}}"],"path":["api","admin","dashboard"]}}}
+    ]}
+  ]
+}
